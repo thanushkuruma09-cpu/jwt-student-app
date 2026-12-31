@@ -3,12 +3,16 @@ const cors = require("cors");
 const jwt = require("jsonwebtoken");
 const bcrypt = require("bcryptjs");
 require("dotenv").config();
- 
+
 const app = express();
- 
+
 app.use(cors({
-    origin: "http://localhost:5173"
+    origin: [
+        "http://localhost:5173",
+        "https://YOUR-FRONTEND-URL.onrender.com"
+    ]
 }));
+
 app.use(express.json());
  
 // Demo user store. In a real application, use a database.
