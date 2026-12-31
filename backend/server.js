@@ -107,7 +107,7 @@ const server = http.createServer(async (req, res) => {
         return send(res, 201, { message: "Student added successfully", student });
       }
 
-      const match = url.pathname.match(/^\\/api\\/students\\/(\\d+)$/);
+      const match = url.pathname.match(/^\/api\/students\/(\d+)$/);
       if (req.method === "DELETE" && match) {
         const id = Number(match[1]);
         const before = students.length;
